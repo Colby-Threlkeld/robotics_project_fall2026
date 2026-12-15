@@ -1,0 +1,29 @@
+# Build outputs (Webots controllers and the Pi controller are built from source)
+*.exe
+*.o
+*.d
+*.obj
+build/
+
+# Webots runtime files
+simulation/logs/.playback
+simulation/logs/*.counter
+simulation/logs/*.retry
+simulation/logs/*.results.csv
+simulation/recordings/*
+!simulation/recordings/.gitkeep
+simulation/video/*.mp4
+simulation/video/overlays/*
+!simulation/video/overlays/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
