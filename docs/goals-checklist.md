@@ -20,7 +20,7 @@ A Webots simulation can prove the vision-guided landing behavior. It cannot prov
 - Vision >= 15 fps and frame-to-command delay <= 0.15 s on the Pi Zero 2 W (bench tests 2 and 3)
 - Flight time, mass, hover gate (bench tests 1 and 4)
 
-## What the GitHub repo (code\Drone) does today
+## What the Pi controller (`hardware/pi_controller`) does today
 - C++ controller for the Pi Zero 2 W, ported from the Webots `drone_test2` controller (that source is not in the repo).
 - Detects a **red** target with OpenCV (`target_detection.cpp`), confirmed over 5 frames.
 - States: TAKEOFF, ROTATE, SEARCH, TARGET_FOUND, ALIGN, APPROACH, DESCEND, LANDED, EMERGENCY.
@@ -33,4 +33,4 @@ Gaps against the goals: no ArUco detection, no logged landing error, no open-loo
 The demo uses a red 30 x 30 cm pad as a stand-in for the nested ArUco pad, seen by a down-facing wide camera
 (~42 px for the pad at 1.5 m, matching slide 14). Say on screen that red replaces ArUco in simulation.
 States follow the proposal: SEARCH, ALIGN, DESCEND, FINAL, ABORT (plus EMERGENCY).
-See docs/CONTROLLER_NOTES.md for what is untested.
+See [controller-notes.md](controller-notes.md) for what is untested.

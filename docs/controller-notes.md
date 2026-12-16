@@ -1,6 +1,7 @@
 # Controller notes
 
-Controller: controllers/drone_test2/drone_test2.cpp. World: worlds/icarus_demo.wbt.
+Controller: `simulation/controllers/drone_test2/drone_test2.cpp`. World: `simulation/worlds/icarus_demo.wbt`.
+Other paths in this document are relative to `simulation/`.
 The original controller is kept as archive/drone_test2_original.cpp at the repository root.
 Both have been built and flown in Webots R2025a (see "Tested" below).
 

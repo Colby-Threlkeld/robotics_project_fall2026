@@ -10,6 +10,8 @@ simulation/logs/.playback
 simulation/logs/*.counter
 simulation/logs/*.retry
 simulation/logs/*.results.csv
+simulation/logs/trials.csv
+simulation/code/          # created by older versions of setup_windows.ps1
 simulation/recordings/*
 !simulation/recordings/.gitkeep
 simulation/video/*.mp4
