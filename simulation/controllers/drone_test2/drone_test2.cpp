@@ -1,7 +1,7 @@
 // drone_test2.cpp  --  Icarus demo controller (Webots R2025a, Mavic 2 Pro)
 //
-// Based on the team's original drone_test2 controller (kept next to this file as
-// drone_test2_original.cpp.txt). What it does:
+// Based on the team's original drone_test2 controller (kept in the repository's
+// archive/drone_test2_original.cpp). What it does:
 //   * Down-facing camera ("downcam", body-mounted, wide FOV) finds the red pad.
 //     Detection is brightness-independent (ratio test) so the dim-light test works.
 //   * Tilt-compensated vision: the camera is fixed to the body, so the roll/pitch

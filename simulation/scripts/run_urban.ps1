@@ -2,7 +2,7 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\run_urban.ps1                       # open Webots and fly (5 m/s from WSW)
 #   powershell -ExecutionPolicy Bypass -File scripts\run_urban.ps1 -Wind 8 -From 70      # stronger, headwind on most of the route
 #   powershell -ExecutionPolicy Bypass -File scripts\run_urban.ps1 -Record               # film it to recordings\urban_wind.mp4, then quit
-# Run from the icarus_demo folder. While it flies (click the 3D view first):
+# Run from the simulation folder. While it flies (click the 3D view first):
 #   W / Q  wind +1 / -1 m/s     E  turn the wind 45 deg     G  gust now
 #   C      camera follow on/off  SPACE  emergency landing
 
@@ -14,7 +14,7 @@ param(
 
 $root = (Get-Location).Path
 $world = Join-Path $root "worlds\urban_wind.wbt"
-if (-not (Test-Path $world)) { Write-Error "Run this from the icarus_demo folder (worlds\urban_wind.wbt not found)."; exit 1 }
+if (-not (Test-Path $world)) { Write-Error "Run this from the simulation folder (worlds\urban_wind.wbt not found)."; exit 1 }
 
 $candidates = @(
     "$env:LOCALAPPDATA\Programs\Webots\msys64\mingw64\bin\webotsw.exe",

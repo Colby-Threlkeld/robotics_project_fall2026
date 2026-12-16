@@ -2,7 +2,7 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\run_trials.ps1            # all 10 trials, fast, minimized window
 #   powershell -ExecutionPolicy Bypass -File scripts\run_trials.ps1 -Showcase  # 4 filmed landing trials + the delivery mission, opens the Webots window
 #   add -Reset to start the plan again from trial 1 (also clears the old results file)
-# Run from the icarus_demo folder.
+# Run from the simulation folder.
 
 param(
     [switch]$Showcase,
@@ -11,7 +11,7 @@ param(
 
 $root = (Get-Location).Path
 $world = Join-Path $root "worlds\icarus_demo.wbt"
-if (-not (Test-Path $world)) { Write-Error "Run this from the icarus_demo folder (worlds\icarus_demo.wbt not found)."; exit 1 }
+if (-not (Test-Path $world)) { Write-Error "Run this from the simulation folder (worlds\icarus_demo.wbt not found)."; exit 1 }
 
 # Find Webots
 $candidates = @(

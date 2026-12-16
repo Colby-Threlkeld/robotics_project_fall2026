@@ -1,6 +1,6 @@
 """Generate worlds/urban_wind.wbt: a city grid for the Icarus urban wind demo.
 
-    py -3.12 scripts\\make_urban_world.py          (run from the icarus_demo folder)
+    py -3.12 scripts\\make_urban_world.py          (run from the simulation folder)
 
 Layout (metres, x = east, y = north, z = up):
   * Street centre lines at x = -75 -45 -15 15 45 75 and y = -60 -30 0 30 60.

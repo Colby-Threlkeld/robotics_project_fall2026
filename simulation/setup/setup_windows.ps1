@@ -1,5 +1,5 @@
-# Icarus demo workspace setup (Windows 10/11, PowerShell)
-# Run from the icarus_demo folder:  powershell -ExecutionPolicy Bypass -File setup\setup_windows.ps1
+# Icarus simulation setup (Windows 10/11, PowerShell)
+# Run from the simulation folder:  powershell -ExecutionPolicy Bypass -File setup\setup_windows.ps1
 # Installs: Webots (simulator), FFmpeg (video), Python 3.12, Git, and the Python packages used by the scripts.
 
 $ErrorActionPreference = "Continue"
@@ -25,22 +25,12 @@ if ((Test-Path "C:\Program Files\Webots") -or (Test-Path "$env:LOCALAPPDATA\Prog
     winget install --id Cyberbotics.Webots -e --accept-source-agreements --accept-package-agreements
 }
 
-# Pull the team code into code\Drone inside this workspace (skipped if already there)
-$repoDir = Join-Path (Get-Location) "code\Drone"
-if (Test-Path (Join-Path $repoDir ".git")) {
-    Write-Host "[ok] repo already cloned; pulling latest"
-    git -C $repoDir pull
-} else {
-    New-Item -ItemType Directory -Force -Path (Join-Path (Get-Location) "code") | Out-Null
-    git clone https://github.com/tcoleman36-btye/Drone $repoDir
-}
-
 Write-Host "[pip] installing Python packages"
-python -m pip install --upgrade pip
-python -m pip install numpy pandas matplotlib opencv-contrib-python pillow
+py -3.12 -m pip install --upgrade pip
+py -3.12 -m pip install -r requirements.txt
 
 Write-Host ""
 Write-Host "Done. Close and reopen PowerShell so PATH updates apply, then:"
-Write-Host "  1. Copy your Webots project (worlds, controllers incl. drone_test2, which is not in the GitHub repo) into this folder"
-Write-Host "  2. Read docs\goals_checklist.md"
-Write-Host "  3. After running trials:  python scripts\analyze_trials.py logs\trials.csv"
+Write-Host "  1. Build the controllers (docs\development.md, 'Build the controllers')"
+Write-Host "  2. Forest demo: open worlds\icarus_demo.wbt in Webots and press Run"
+Write-Host "  3. Urban demo:  powershell -ExecutionPolicy Bypass -File scripts\run_urban.ps1"
