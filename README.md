@@ -1,5 +1,7 @@
 # Icarus
 
+![Icarus: a drone flies its route from the depot past a forest and city, locks onto the landing pad with its down camera and lands 1.3 cm from center](media/icarus_hero.svg)
+
 **Vision-guided precision landing for a delivery drone.**
 
 ![Webots R2025a](https://img.shields.io/badge/Webots-R2025a-red)
