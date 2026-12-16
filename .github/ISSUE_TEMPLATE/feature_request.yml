@@ -1,0 +1,22 @@
+name: Feature or improvement
+description: Propose a new capability, test scenario or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or goal
+      description: What is missing or limiting today? Link the proposal goal if it relates to one (docs/goals-checklist.md).
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How it would be verified
+      description: For example, a new trial-plan row, a goal check in analyze_trials.py, or a bench test.

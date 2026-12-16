@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in the simulation, scripts or Pi controller doesn't work as documented
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Forest simulation (icarus_demo.wbt / drone_test2)
+        - Urban simulation (urban_wind.wbt / urban_flight)
+        - Scripts (trial plans, scoring, video)
+        - Pi controller
+        - Docs or demo page
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact command or world, plus any ICARUS_* environment variables, wind settings or trial plan row.
+      placeholder: |
+        1. cd simulation
+        2. powershell -ExecutionPolicy Bypass -File scripts\run_urban.ps1 -Wind 8 -From 70
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output or logs
+      description: The Webots console output (ICARUS_STDOUT=<file> captures it), or the relevant trials.csv rows.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: Windows 11, Webots R2025a, Python 3.12
+    validations:
+      required: true

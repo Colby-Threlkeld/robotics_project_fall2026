@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WEBOTS_VERSION: R2025a
+
+jobs:
+  python:
+    name: Scripts (lint, reproducibility, scoring)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: simulation
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: simulation/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt ruff
+
+      - name: Lint (syntax errors and undefined names)
+        run: ruff check --select E9,F scripts
+
+      - name: Byte-compile
+        run: python -m compileall -q scripts
+
+      - name: Generated files match their generators
+        run: |
+          python scripts/make_trial_plan.py
+          python scripts/make_urban_world.py
+          git diff --exit-code --ignore-cr-at-eol -- logs worlds
+
+      - name: Scoring smoke test
+        run: python scripts/analyze_trials.py logs/examples/trials_2026-12-13.csv --out "$RUNNER_TEMP/overlays"
+
+  webots-controllers:
+    name: Webots controllers (build)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Webots
+        id: cache-webots
+        uses: actions/cache@v4
+        with:
+          path: ~/webots
+          key: webots-${{ env.WEBOTS_VERSION }}-controller-sdk
+
+      - name: Download Webots controller SDK
+        if: steps.cache-webots.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL -o webots.tar.bz2 \
+            "https://github.com/cyberbotics/webots/releases/download/${WEBOTS_VERSION}/webots-${WEBOTS_VERSION}-x86-64.tar.bz2"
+          mkdir -p ~/webots
+          tar -xjf webots.tar.bz2 -C ~/webots --strip-components=1 webots/include/controller webots/lib/controller
+
+      - name: Build drone_test2 and urban_flight
+        run: |
+          W=~/webots
+          for c in drone_test2 urban_flight; do
+            g++ -O2 -std=c++17 -Wall \
+              -I"$W/include/controller/cpp" -I"$W/include/controller/c" \
+              "simulation/controllers/$c/$c.cpp" -o "$RUNNER_TEMP/$c" \
+              -L"$W/lib/controller" -lCppController -lController -Wl,-rpath-link,"$W/lib/controller"
+          done
+
+  pi-controller:
+    name: Pi controller (CMake + OpenCV)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: hardware/pi_controller
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake libopencv-dev
+
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
