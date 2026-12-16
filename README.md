@@ -28,8 +28,15 @@ Robotics course project, Fall 2026. Colby Threlkeld, Andrew Dana, Terrel Coleman
 |---|---|---|
 | ![Forest route](screenshots/forest_route.jpg) | ![Vision landing](screenshots/forest_vision_landing.jpg) | ![Urban route](screenshots/urban_route.jpg) |
 
-**Demo videos:** [Forest final demo](media/forest/forest_final_demo.mp4) ·
-[Urban final demo](media/urban/urban_final_demo.mp4) · [All videos](media/README.md)
+### Demo videos
+
+Click a thumbnail to play it in your browser.
+
+| Forest: final demo (0:56) | Urban: final demo (1:18) |
+|---|---|
+| [![Forest final demo](media/posters/forest_final_demo.jpg)](https://colby-threlkeld.github.io/robotics_project_fall2026/media/forest/forest_final_demo.mp4) | [![Urban final demo](media/posters/urban_final_demo.jpg)](https://colby-threlkeld.github.io/robotics_project_fall2026/media/urban/urban_final_demo.mp4) |
+
+All five videos are on the [demo page](https://colby-threlkeld.github.io/robotics_project_fall2026/media/).
 
 ## Contents
 
@@ -139,7 +146,7 @@ runner can place the drone, apply wind and dim lighting, hide the pad and read g
 │   ├── setup/                  Windows setup script
 │   └── docs/                   goals checklist and controller notes
 ├── hardware/pi_controller/     on-board C++ for the Raspberry Pi (OpenCV, CMake)
-├── media/                      demo videos (Git LFS)
+├── media/                      demo videos and the demo page (GitHub Pages)
 ├── docs/proposal/              project proposal decks
 ├── archive/                    the original Webots controller, kept for reference
 └── build-log/, screenshots/,   course Module 1 deliverables
@@ -154,16 +161,14 @@ runner can place the drone, apply wind and dim lighting, hide the pad and read g
 - [Webots R2025a](https://cyberbotics.com). Its bundled MinGW g++ compiles the controllers.
 - Python 3.12 with `pandas`, `matplotlib` and `Pillow` (trial scoring and video assembly)
 - FFmpeg on `PATH` (only for assembling the demo video)
-- [Git LFS](https://git-lfs.com) (for the videos in `media/`)
 
 ### Installation
 
-1. Clone the repository and fetch the videos:
+1. Clone the repository:
 
    ```powershell
    git clone https://github.com/Colby-Threlkeld/robotics_project_fall2026.git
    cd robotics_project_fall2026
-   git lfs pull
    ```
 
 2. Install the tools, if you don't have them yet:

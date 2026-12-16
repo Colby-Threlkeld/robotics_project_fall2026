@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icarus: demo videos</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --bg: #fbfbfd; --card: #fff; --line: #e5e5ea; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #111113; --card: #1c1c1e; --line: #2c2c2e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 80px; }
+  header { margin-bottom: 40px; }
+  h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 19px; margin: 0; max-width: 680px; }
+  .lede a, footer a { color: inherit; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 48px 0 16px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 24px; }
+  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  figure.wide { grid-column: 1 / -1; }
+  video { display: block; width: 100%; height: auto; background: #000; }
+  figcaption { padding: 16px 20px 20px; }
+  figcaption strong { display: block; font-size: 17px; margin-bottom: 4px; }
+  figcaption span { color: var(--muted); font-size: 15px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Icarus demo videos</h1>
+    <p class="lede">Vision-guided precision landing for a delivery drone, simulated in Webots.
+      Source code and results are on <a href="https://github.com/Colby-Threlkeld/robotics_project_fall2026">GitHub</a>.</p>
+  </header>
+
+  <h2>Final demos</h2>
+  <div class="grid">
+    <figure id="forest-final">
+      <video controls preload="metadata" playsinline poster="posters/forest_final_demo.jpg" src="forest/forest_final_demo.mp4"></video>
+      <figcaption><strong>Forest</strong><span>Delivery from the depot through a grove of about 70 trees with live obstacle sensing, then a vision-guided landing on the pad. 0:56</span></figcaption>
+    </figure>
+    <figure id="urban-final">
+      <video controls preload="metadata" playsinline poster="posters/urban_final_demo.jpg" src="urban/urban_final_demo.mp4"></video>
+      <figcaption><strong>Urban</strong><span>A 121 m route through street canyons in gusty wind, around a skybridge, then a vision-guided landing. 1:18</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>More runs</h2>
+  <div class="grid">
+    <figure id="urban-render">
+      <video controls preload="metadata" playsinline poster="posters/urban_wind_render.jpg" src="urban/urban_wind_render.mp4"></video>
+      <figcaption><strong>Urban flight, Webots recording</strong><span>The urban mission recorded by Webots at 2x speed. 0:46</span></figcaption>
+    </figure>
+    <figure id="forest-test">
+      <video controls preload="metadata" playsinline poster="posters/forest_test_run.jpg" src="forest/forest_test_run.mp4"></video>
+      <figcaption><strong>Forest trials</strong><span>An earlier forest run, including the GPS-only baseline landing used for comparison. 1:15</span></figcaption>
+    </figure>
+    <figure id="early-test">
+      <video controls preload="metadata" playsinline poster="posters/emergency_landing_test.jpg" src="early_tests/emergency_landing_test.mp4"></video>
+      <figcaption><strong>Early controller test</strong><span>Target tracking and an emergency landing in the default Webots world. 0:59</span></figcaption>
+    </figure>
+  </div>
+
+  <footer>Robotics, Fall 2026 · Colby Threlkeld, Andrew Dana, Terrel Coleman, Tuan Van Nguyen</footer>
+</main>
+</body>
+</html>
