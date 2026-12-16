@@ -31,6 +31,6 @@ py -3.12 -m pip install -r requirements.txt
 
 Write-Host ""
 Write-Host "Done. Close and reopen PowerShell so PATH updates apply, then:"
-Write-Host "  1. Build the controllers (docs\development.md, 'Build the controllers')"
+Write-Host "  1. Build the controllers (docs\installation.md, step 3)"
 Write-Host "  2. Forest demo: open worlds\icarus_demo.wbt in Webots and press Run"
 Write-Host "  3. Urban demo:  powershell -ExecutionPolicy Bypass -File scripts\run_urban.ps1"

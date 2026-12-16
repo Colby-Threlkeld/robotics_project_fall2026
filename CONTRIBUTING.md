@@ -1,7 +1,8 @@
 # Contributing
 
 Icarus is a course project from a four-person team, and changes from outside the team are welcome.
-Start with the [development guide](docs/development.md) to get a working setup.
+Start with [installation.md](docs/installation.md) for a working setup and
+[development.md](docs/development.md) for how the code is organized.
 
 ## Workflow
 
@@ -47,7 +48,7 @@ Follow the style already in the history:
 | `make_urban_world.py` or `make_trial_plan.py` | Commit the regenerated output (CI fails otherwise) |
 | Forest controller (`drone_test2`) | Run the 10-trial plan (`run_trials.ps1 -Reset`) and paste the `analyze_trials.py` table into the pull request. Every goal that passed before must still pass. |
 | Urban controller (`urban_flight`) | Fly the default wind and `-Wind 8 -From 70`; report landing error and crashes |
-| Shared landing logic | Apply it to both controllers; they are separate files (see [architecture](docs/architecture.md#simulation-controllers)) |
+| Shared landing logic | Apply it to both controllers; they are separate files (see [development.md](docs/development.md#inside-a-controller)) |
 
 Results in the README and in `docs/controller-notes.md` must come from an actual run. Update them
 when a change moves the numbers.
@@ -55,4 +56,4 @@ when a change moves the numbers.
 ## Media
 
 Demo videos must play in the browser from GitHub Pages. Encode them as described in
-[development.md](docs/development.md#demo-site), keep each under 50 MB, and don't use Git LFS.
+[development.md](docs/development.md#demo-site-and-media), keep each under 50 MB, and don't use Git LFS.
