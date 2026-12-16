@@ -63,7 +63,7 @@ jobs:
       - name: Download Webots controller SDK
         if: steps.cache-webots.outputs.cache-hit != 'true'
         run: |
-          curl -fsSL -o webots.tar.bz2 \
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 10 -o webots.tar.bz2 \
             "https://github.com/cyberbotics/webots/releases/download/${WEBOTS_VERSION}/webots-${WEBOTS_VERSION}-x86-64.tar.bz2"
           mkdir -p ~/webots
           tar -xjf webots.tar.bz2 -C ~/webots --strip-components=1 webots/include/controller webots/lib/controller
