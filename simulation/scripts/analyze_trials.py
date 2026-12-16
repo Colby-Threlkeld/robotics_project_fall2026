@@ -14,10 +14,18 @@ PAD_BOUND_CM = 10.0  # per-trial bound that keeps the body footprint on the 30 c
 
 
 def check(name, value, ok, target):
+    """One row of the score table: goal label, measured value, target text, and pass/fail."""
     return {"goal": name, "value": value, "target": target, "met": bool(ok)}
 
 
 def main():
+    """Score a trials CSV and write results.json and error_hist.png to --out.
+
+    Vision trials are split three ways: nominal (calm, pad visible), stress (wind or dim light)
+    and forced (pad covered mid-descent). Accuracy goals use only the nominal set; nominal
+    trials that start at 1 m also form the smaller MVP set. Baseline (GPS-only) trials are used
+    only for the improvement ratio. Mission rows are ignored.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("csv")
     ap.add_argument("--out", default="video/overlays")

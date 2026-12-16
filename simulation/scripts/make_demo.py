@@ -1,6 +1,6 @@
 """Assemble the Icarus demo video from the recorded scenes and the scored results.
 
-  py -3.12 scripts\\make_demo.py            (from the icarus_demo folder)
+  py -3.12 scripts\\make_demo.py            (from the simulation folder)
 
 Needs: ffmpeg on PATH, Pillow, and
   video\\overlays\\results.json     written by scripts\\analyze_trials.py
@@ -131,12 +131,18 @@ ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv4
 
 
 def still_clip(img, seconds, out, tmp):
+    """Encode a still image (a title or results card) as a `seconds`-long clip."""
     p = os.path.join(tmp, os.path.basename(out) + ".png")
     img.save(p)
     run(["ffmpeg", "-y", "-loop", "1", "-i", p, "-t", str(seconds)] + ENC + [out])
 
 
 def scene_clip(src, caption, goal, out, tmp):
+    """Letterbox a recorded scene to 1920x1080 and burn in its caption bar.
+
+    Every clip is re-encoded with the same ENC settings, so they can be joined with
+    FFmpeg's concat demuxer without another re-encode.
+    """
     ov = os.path.join(tmp, os.path.basename(out) + "_cap.png")
     caption_overlay(caption, goal).save(ov)
     fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x121620[v];"

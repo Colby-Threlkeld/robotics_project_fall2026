@@ -17,6 +17,7 @@ HEADER = "trial,controller,start_dx,start_dy,start_yaw,wind,dim_light,forced_los
 
 
 def start(radius):
+    """Random start pose on a circle of `radius` m around the pad: (dx, dy, yaw), rounded to mm/mrad."""
     a = random.uniform(0, 2 * math.pi)
     return round(radius * math.cos(a), 3), round(radius * math.sin(a), 3), round(random.uniform(-math.pi, math.pi), 3)
 
@@ -26,6 +27,7 @@ n = 0
 
 
 def add(ctrl, radius, wind=0, dim=0, lost=0, rec=0):
+    """Append one trial row. Flags are 0/1; `rec` asks the controller to film the trial."""
     global n
     n += 1
     dx, dy, yaw = start(radius)
